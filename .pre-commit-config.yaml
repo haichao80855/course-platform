@@ -1,0 +1,112 @@
+# Pre-commit hooks configuration
+# See https://pre-commit.com for more information
+
+repos:
+  # 基础检查
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.4.0
+    hooks:
+      - id: trailing-whitespace
+        description: 删除行尾空白字符
+      - id: end-of-file-fixer
+        description: 确保文件以换行符结尾
+      - id: check-yaml
+        description: 检查YAML文件语法
+      - id: check-toml
+        description: 检查TOML文件语法
+      - id: check-json
+        description: 检查JSON文件语法
+      - id: check-added-large-files
+        description: 防止添加大文件
+        args: ['--maxkb=1000']
+      - id: check-merge-conflict
+        description: 检查合并冲突标记
+      - id: debug-statements
+        description: 检查调试语句
+      - id: check-docstring-first
+        description: 检查文档字符串位置
+
+  # Python代码格式化
+  - repo: https://github.com/psf/black
+    rev: 23.3.0
+    hooks:
+      - id: black
+        description: 使用Black格式化Python代码
+        language_version: python3
+        args: [--line-length=88]
+
+  # 导入排序
+  - repo: https://github.com/pycqa/isort
+    rev: 5.12.0
+    hooks:
+      - id: isort
+        description: 使用isort排序导入语句
+        args: [--profile=black, --line-length=88]
+
+  # 代码风格检查
+  - repo: https://github.com/pycqa/flake8
+    rev: 6.0.0
+    hooks:
+      - id: flake8
+        description: 使用flake8检查代码风格
+        additional_dependencies:
+          - flake8-docstrings
+          - flake8-import-order
+          - flake8-bugbear
+          - flake8-comprehensions
+          - flake8-simplify
+
+  # 类型检查
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.3.0
+    hooks:
+      - id: mypy
+        description: 使用mypy进行类型检查
+        additional_dependencies:
+          - types-redis
+          - types-passlib
+          - types-python-jose
+          - sqlalchemy[mypy]
+        args: [--ignore-missing-imports, --show-error-codes]
+        exclude: ^
+
+  # 安全检查
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.5
+    hooks:
+      - id: bandit
+        description: 使用bandit检查安全问题
+        args: [-r, app, -f, json, -o, bandit-report.json]
+        exclude: tests/
+
+  # 依赖安全检查
+  - repo: https://github.com/Lucas-C/pre-commit-hooks-safety
+    rev: v1.3.2
+    hooks:
+      - id: python-safety-dependencies-check
+        description: 检查依赖包安全漏洞
+
+  # Dockerfile检查
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.12.0
+    hooks:
+      - id: hadolint-docker
+        description: 检查Dockerfile最佳实践
+        args: [--ignore, DL3008, --ignore, DL3009]
+
+# 全局配置
+default_stages: [commit]
+fail_fast: false
+
+# CI配置
+ci:
+  autofix_commit_msg: |
+    [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+    for more information, see https://pre-commit.ci
+  autofix_prs: true
+  autoupdate_branch: ''
+  autoupdate_commit_msg: '[pre-commit.ci] pre-commit autoupdate'
+  autoupdate_schedule: weekly
+  skip: []
+  submodules: false

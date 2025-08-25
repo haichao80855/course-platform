@@ -1,0 +1,177 @@
+[run]
+# 源代码目录
+source = app
+
+# 包含的文件模式
+include = 
+    app/*
+    tests/*
+
+# 排除的文件和目录
+omit = 
+    # 测试文件
+    tests/*
+    # 配置文件
+    app/core/config.py
+    # 初始化文件
+    */__init__.py
+    # 迁移文件
+    */migrations/*
+    */alembic/*
+    # 临时文件
+    */tmp/*
+    */temp/*
+    # 虚拟环境
+    */venv/*
+    */.venv/*
+    */env/*
+    # 构建目录
+    */build/*
+    */dist/*
+    # IDE文件
+    */.vscode/*
+    */.idea/*
+    # 缓存文件
+    */__pycache__/*
+    */.pytest_cache/*
+    */.mypy_cache/*
+    # 日志文件
+    */logs/*
+    # 上传文件
+    */uploads/*
+    */static/*
+    */media/*
+
+# 分支覆盖率
+branch = True
+
+# 并行模式
+parallel = True
+
+# 数据文件
+data_file = .coverage
+
+# 上下文
+context = ${COVERAGE_CONTEXT}
+
+# 动态上下文
+dynamic_context = test_function
+
+# 插件
+plugins = 
+    coverage_conditional_plugin
+
+[report]
+# 排除的行（使用注释标记）
+exclude_lines =
+    # 标准排除
+    pragma: no cover
+    
+    # 调试代码
+    def __repr__
+    if self\.debug:
+    
+    # 异常处理
+    raise AssertionError
+    raise NotImplementedError
+    
+    # 类型检查
+    if TYPE_CHECKING:
+    if typing\.TYPE_CHECKING:
+    
+    # 抽象方法
+    @(abc\.)?abstractmethod
+    
+    # 主程序入口
+    if __name__ == .__main__.:
+    
+    # 平台特定代码
+    if sys\.platform
+    
+    # 版本特定代码
+    if sys\.version_info
+    
+    # 开发环境代码
+    if settings\.DEBUG
+    if DEBUG
+    
+    # 日志语句（在生产环境中可能不执行）
+    logger\.(debug|info)
+    
+    # 类型注解
+    -> NoReturn
+    
+    # 异步上下文管理器
+    async def __aenter__
+    async def __aexit__
+
+# 忽略错误
+ignore_errors = True
+
+# 跳过覆盖率为空的文件
+skip_empty = True
+
+# 跳过被覆盖的文件
+skip_covered = False
+
+# 显示缺失的行号
+show_missing = True
+
+# 排序
+sort = Cover
+
+# 精度
+precision = 2
+
+# 部分分支
+partial_branches =
+    pragma: no branch
+
+# 部分分支的正则表达式
+partial_branches_always =
+    while (True|1|False|0):
+    if (True|1|False|0):
+
+[html]
+# HTML报告目录
+directory = htmlcov
+
+# 额外的CSS
+extra_css = 
+
+# 显示上下文
+show_contexts = True
+
+# 跳过覆盖率为空的文件
+skip_empty = True
+
+# 跳过被覆盖的文件
+skip_covered = False
+
+# 标题
+title = 在线课程平台 - 代码覆盖率报告
+
+[xml]
+# XML报告文件
+output = coverage.xml
+
+# 包信息
+package_depth = 2
+
+[json]
+# JSON报告文件
+output = coverage.json
+
+# 美化输出
+pretty_print = True
+
+# 显示上下文
+show_contexts = True
+
+[paths]
+# 路径映射（用于CI/CD环境）
+source =
+    app/
+    /app/
+    */app/
+    */site-packages/app/

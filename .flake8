@@ -1,0 +1,72 @@
+[flake8]
+# 最大行长度
+max-line-length = 88
+
+# 忽略的错误代码
+ignore = 
+    # E203: whitespace before ':' (conflicts with black)
+    E203,
+    # W503: line break before binary operator (conflicts with black)
+    W503,
+    # E501: line too long (handled by black)
+    E501,
+    # F401: imported but unused (handled by isort and mypy)
+    F401,
+    # E402: module level import not at top of file
+    E402
+
+# 排除的目录和文件
+exclude = 
+    .git,
+    __pycache__,
+    .venv,
+    venv,
+    .env,
+    env,
+    build,
+    dist,
+    *.egg-info,
+    .pytest_cache,
+    .mypy_cache,
+    migrations,
+    alembic
+
+# 每个文件的最大复杂度
+max-complexity = 10
+
+# 导入顺序检查
+import-order-style = google
+application-import-names = app
+
+# 文档字符串检查
+docstring-convention = google
+
+# 选择的检查器
+select = 
+    # pycodestyle errors
+    E,
+    # pycodestyle warnings
+    W,
+    # pyflakes
+    F,
+    # mccabe
+    C,
+    # naming conventions
+    N,
+    # docstring conventions
+    D,
+    # import sorting
+    I
+
+# 针对特定文件类型的配置
+per-file-ignores =
+    # 测试文件可以有更长的行和更复杂的结构
+    tests/*:E501,D,C901
+    # 初始化文件可以有未使用的导入
+    __init__.py:F401,D
+    # 配置文件可以有更长的行
+    */config.py:E501
+    # 迁移文件忽略大部分检查
+    */migrations/*:E501,D,F401,N
+    # Alembic文件忽略大部分检查
+    alembic/*:E501,D,F401,N
