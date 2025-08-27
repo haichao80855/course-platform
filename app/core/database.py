@@ -1,7 +1,7 @@
 """数据库配置模块"""
 
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import declarative_base
 from sqlalchemy.orm import sessionmaker
 
 from app.core.config import settings
@@ -36,3 +36,7 @@ async def get_db() -> AsyncSession:
             raise
         finally:
             await session.close()
+
+
+# 为了兼容性，创建get_async_db别名
+get_async_db = get_db

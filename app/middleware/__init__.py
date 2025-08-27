@@ -1,11 +1,13 @@
-"""中间件模块"""
+"""中间件模块
 
-from .error_handler import ErrorHandlerMiddleware
-from .rate_limit import RateLimitMiddleware
-from .request_id import RequestIDMiddleware
+包含认证、权限验证等中间件
+"""
+
+from .auth import AuthMiddleware, get_current_user, require_auth, require_role
 
 __all__ = [
-    "ErrorHandlerMiddleware",
-    "RateLimitMiddleware",
-    "RequestIDMiddleware",
+    "AuthMiddleware",
+    "get_current_user",
+    "require_auth",
+    "require_role"
 ]

@@ -92,7 +92,11 @@ async def run_async_migrations() -> None:
     使用异步引擎执行数据库迁移
     """
     configuration = config.get_section(config.config_ini_section)
-    configuration["sqlalchemy.url"] = get_database_url()
+    # 获取数据库URL并确保使用异步驱动
+    db_url = get_database_url()
+    if db_url.startswith("postgresql://"):
+        db_url = db_url.replace("postgresql://", "postgresql+asyncpg://")
+    configuration["sqlalchemy.url"] = db_url
     
     connectable = async_engine_from_config(
         configuration,

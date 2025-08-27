@@ -40,6 +40,12 @@ class Settings(BaseSettings):
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     JWT_REFRESH_TOKEN_EXPIRE_DAYS: int = 30
     
+    # 兼容性配置（用于security.py）
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 30
+    ALGORITHM: str = "RS256"
+    EMAIL_RESET_TOKEN_EXPIRE_HOURS: int = 48
+    
     # 安全配置
     SECRET_KEY: str = "your-super-secret-key-change-in-production"
     # CHANGED: 修复CORS_ORIGINS默认值与.env不匹配问题
@@ -63,6 +69,14 @@ class Settings(BaseSettings):
     SMTP_USERNAME: Optional[str] = None
     SMTP_PASSWORD: Optional[str] = None
     SMTP_FROM_EMAIL: Optional[str] = None
+    
+    # 支付配置
+    STRIPE_SECRET_KEY: Optional[str] = None
+    STRIPE_PUBLISHABLE_KEY: Optional[str] = None
+    STRIPE_WEBHOOK_SECRET: Optional[str] = None
+    STRIPE_CURRENCY: str = "usd"
+    PAYMENT_SUCCESS_URL: str = "http://localhost:3000/payment/success"
+    PAYMENT_CANCEL_URL: str = "http://localhost:3000/payment/cancel"
     
     # 监控配置
     SENTRY_DSN: Optional[str] = None

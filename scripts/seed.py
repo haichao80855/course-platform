@@ -75,21 +75,60 @@ class DatabaseSeeder:
         """
         self.logger.info("创建基础数据")
         
-        # TODO: 实现基础数据创建
-        # 例如：课程分类、技能标签、系统配置等
+        # CHANGED: 实现基础分类数据创建
+        # 为什么出错: 数据库中没有初始分类数据，导致API返回空数组
+        # 为什么这样修复: 创建一些基础的课程分类数据供测试和演示使用
+        from app.models.course import Category
         
-        # 示例代码（需要根据实际模型调整）:
-        # categories = [
-        #     {"name": "编程开发", "description": "编程和软件开发相关课程"},
-        #     {"name": "数据科学", "description": "数据分析和机器学习课程"},
-        #     {"name": "设计创意", "description": "UI/UX设计和创意课程"},
-        # ]
-        # 
-        # for category_data in categories:
-        #     category = Category(**category_data)
-        #     db.add(category)
+        # 检查是否已存在分类数据
+        from sqlalchemy import select
+        result = await db.execute(select(Category))
+        existing_categories = result.scalars().all()
         
-        pass
+        if existing_categories:
+            self.logger.info(f"已存在 {len(existing_categories)} 个分类，跳过创建")
+            return
+        
+        categories = [
+            {
+                "name": "编程开发",
+                "slug": "programming",
+                "description": "编程和软件开发相关课程，包括Python、Java、JavaScript等",
+                "is_active": True
+            },
+            {
+                "name": "数据科学",
+                "slug": "data-science",
+                "description": "数据分析、机器学习和人工智能相关课程",
+                "is_active": True
+            },
+            {
+                "name": "设计创意",
+                "slug": "design",
+                "description": "UI/UX设计、平面设计和创意相关课程",
+                "is_active": True
+            },
+            {
+                "name": "商业管理",
+                "slug": "business",
+                "description": "商业管理、市场营销和创业相关课程",
+                "is_active": True
+            },
+            {
+                "name": "语言学习",
+                "slug": "language",
+                "description": "外语学习和语言技能提升课程",
+                "is_active": True
+            }
+        ]
+        
+        for category_data in categories:
+            category = Category(**category_data)
+            db.add(category)
+            self.logger.info(f"创建分类: {category_data['name']}")
+        
+        await db.flush()  # 确保数据写入数据库
+        self.logger.info(f"成功创建 {len(categories)} 个基础分类")
     
     async def create_test_users(self, db: AsyncSession) -> None:
         """

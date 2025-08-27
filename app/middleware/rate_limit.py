@@ -79,6 +79,17 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         for client_ip in clients_to_remove:
             del self.clients[client_ip]
     
+    async def is_allowed(self, client_ip: str) -> bool:
+        """检查客户端IP是否被允许访问（用于测试）
+        
+        Args:
+            client_ip: 客户端IP地址
+            
+        Returns:
+            bool: True表示允许，False表示被限流
+        """
+        return not self._is_rate_limited(client_ip)
+    
     async def dispatch(self, request: Request, call_next: Callable) -> Response:
         """处理请求，应用限流逻辑"""
         # 跳过健康检查端点的限流
