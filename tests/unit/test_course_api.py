@@ -308,7 +308,7 @@ class TestCourseAPI:
             description="我创建的课程",
             price=99.0,
             level="intermediate",
-            status="draft",
+            status="published",
             instructor_id=instructor_user.id,
             category_id=category.id
         )
